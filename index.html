@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>正負の引き算 (a − b → b − a)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>引き算の「逆転テクニック」</h1>
+      <p class="subtitle">
+        小さい数から大きい数を引く（<code>a &lt; b</code>）ときは、<strong>逆にして引き算してからマイナスを付ける</strong>だけでOK！
+      </p>
+    </header>
+
+    <!-- 入力 & 例題 -->
+    <section class="control-panel" aria-label="式の入力">
+      <div class="input-group">
+        <label class="num-field">
+          <span class="field-label">前の数 (a)</span>
+          <input type="number" id="input-a" value="35" step="any" inputmode="decimal" />
+        </label>
+        <span class="operator-sign">−</span>
+        <label class="num-field">
+          <span class="field-label">引く数 (b)</span>
+          <input type="number" id="input-b" value="64" step="any" inputmode="decimal" />
+        </label>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label">例題:</span>
+        <button type="button" class="preset-btn active" data-a="35" data-b="64">35 − 64</button>
+        <button type="button" class="preset-btn" data-a="60" data-b="106">60 − 106</button>
+        <button type="button" class="preset-btn" data-a="18" data-b="45">18 − 45</button>
+        <button type="button" class="preset-btn" data-a="100" data-b="250">100 − 250</button>
+        <button type="button" class="preset-btn" data-a="80" data-b="25">80 − 25 (そのまま)</button>
+        <button type="button" id="random-btn" class="preset-btn random-btn">🎲 ランダム</button>
+      </div>
+    </section>
+
+    <!-- 判定バナー -->
+    <section class="status-bar">
+      <div id="judgment-badge" class="judgment-badge is-negative">
+        <span class="badge-icon">💡</span>
+        <span id="judgment-text">35 &lt; 64 なので、答えはマイナスになる！</span>
+      </div>
+    </section>
+
+    <!-- メインの2カラム比較（手書きメモの形） -->
+    <main class="comparison-board">
+      <!-- 左側：元の式 -->
+      <article class="card card-original">
+        <div class="card-tag">もとの式</div>
+        <div class="formula-box">
+          <span class="num-chip chip-a" id="orig-a">35</span>
+          <span class="op">−</span>
+          <span class="num-chip chip-b" id="orig-b">64</span>
+        </div>
+
+        <div class="answer-area">
+          <div class="answer-label">答え</div>
+          <div class="answer-value" id="orig-answer">−29</div>
+        </div>
+
+        <div class="card-note" id="orig-note">
+          小さい数から大きい数を引くので、<br />そのままでは計算しにくい
+        </div>
+      </article>
+
+      <!-- 中央の矢印 -->
+      <div class="bridge-arrow" id="bridge-arrow">
+        <span class="arrow-label" id="arrow-label">逆にする！</span>
+        <span class="arrow-symbol">➜</span>
+      </div>
+
+      <!-- 右側：逆にして計算 -->
+      <article class="card card-reversed" id="card-reversed">
+        <div class="card-tag tag-reverse" id="reverse-tag">逆</div>
+
+        <div class="formula-box reversed-box">
+          <span class="num-chip chip-b" id="rev-left">64</span>
+          <span class="op">−</span>
+          <span class="num-chip chip-a" id="rev-right">35</span>
+        </div>
+        <div class="rule-hint" id="rule-hint">35 − 64 → 64 − 35 にする</div>
+
+        <div class="answer-area">
+          <div class="answer-label">答え</div>
+          <div class="answer-value" id="rev-intermediate">29</div>
+        </div>
+
+        <div class="minus-attach-box">
+          <label class="minus-checkbox-label">
+            <input type="checkbox" id="minus-checkbox" checked />
+            <span class="custom-checkbox" aria-hidden="true"></span>
+            <span class="checkbox-text">マイナスを付ける</span>
+          </label>
+          <div class="final-result-row">
+            <span class="equals">＝</span>
+            <span class="final-badge" id="final-answer">
+              <span class="attached-minus" id="attached-minus">−</span><span id="final-number">29</span>
+            </span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="app-footer">
+      <p>ヒント: 「マイナスを付ける」のチェックを外したり付けたりして、答えの変化も確認できます。</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
